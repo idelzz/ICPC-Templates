@@ -220,9 +220,7 @@ $$
 ### 乘积恒等式
 
 $$
-\binom{n}{k}\binom{k}{m}
-=
-\binom{n}{m}\binom{n-m}{k-m}.
+\binom{n}{k}\binom{k}{m}=\binom{n}{m}\binom{n-m}{k-m}.
 $$
 
 
@@ -261,13 +259,7 @@ $$
 $$
 ### 奇偶性
 
-$$
-\binom{n}{k}\ \text{为奇数}
-\iff
-k\ \text{的二进制位是}\ n\ \text{的子集}
-\iff
-(k\ \&\ (n-k))=0.
-$$
+$$\binom{n}{k}\ \text{为奇数} \iff k\ \text{的二进制位是}\ n\ \text{的子集} \iff (k\ \&\ (n-k))=0.$$
 
 ---
 
@@ -766,6 +758,25 @@ int main() {
     ans.erase(unique(ans.begin(),ans.end()),ans.end());  
     printf("%lld\n", ans.size());  
     return 0;  
+}
+```
+
+## 树状数组
+```cpp
+void edit(ll u, ll x, vector<ll> &a) {
+    while (u < a.size()) {
+        a[u] += x;
+        u += u & -u;
+    }
+}
+
+ll query(ll u, vector<ll> &a) {
+    ll res = 0;
+    while (u) {
+        res += a[u];
+        u -= u & -u;
+    }
+    return res;
 }
 ```
 ## 线段树
@@ -1853,31 +1864,12 @@ $$
 ```cpp
 // f[0..(1<<m)-1] 初始数组
 // 求 g[mask] = sum_{sub ⊆ mask} f[sub]
-vector<long long> g = f; // 复制一份
-for (int i = 0; i < m; ++i) {
-    int bit = 1 << i;
-    for (int mask = 0; mask < (1 << m); ++mask) {
-        if (mask & bit) {
-            g[mask] += g[mask ^ bit];
-        }
-    }
-}
+vector<long long> dp = f; // 复制一份
+for (int bit = 0; bit < B; ++bit)
+    for (int mask = 0; mask <= FULL; ++mask)
+        if ((mask >> bit) & 1)
+            dp[mask] += dp[mask ^ (1 << bit)];
 ```
-
-块状循环优化版：
-
-```cpp
-vector<long long> g = f;
-for (int i = 0; i < m; ++i) {
-    int bit = 1 << i;
-    for (int mask = 0; mask < (1 << m); mask += bit << 1) {
-        for (int sub = 0; sub < bit; ++sub) {
-            g[mask + bit + sub] += g[mask + sub];
-        }
-    }
-}
-```
-
 ### 模板：超集和
 
 求：

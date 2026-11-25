@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "78de1ae925fba536",
+        "id": "f0006a4b885bf7e1",
         "type": "tabs",
         "children": [
           {
-            "id": "20bcfe2bd32b7b3e",
+            "id": "841c4af2c7b03d39",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -162,8 +162,8 @@
               "type": "outline",
               "state": {
                 "file": "idealize的ICPC板子和笔记/ICPC板子和笔记.md",
-                "followCursor": true,
-                "showSearch": false,
+                "followCursor": false,
+                "showSearch": true,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
@@ -171,7 +171,7 @@
             }
           },
           {
-            "id": "850c3acdf27faf7f",
+            "id": "f04c5236d7f726c6",
             "type": "leaf",
             "state": {
               "type": "git-view",
@@ -181,7 +181,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
@@ -196,23 +196,35 @@
       "templates:插入模板": false,
       "command-palette:打开命令面板": false,
       "bases:新建数据库": false,
-      "obsidian-git:Open Git source control": false
+      "obsidian-git:Open Git source control": false,
+      "docx-exporter:导出当前笔记为 DOCX": false
     }
   },
-  "active": "20bcfe2bd32b7b3e",
+  "active": "f04c5236d7f726c6",
   "lastOpenFiles": [
-    "图片.png",
-    "未命名.md",
+    "题解/Day18.md",
     "idealize的ICPC板子和笔记/ICPC板子和笔记.md",
-    "未命名.base",
+    "题解",
+    "idealize的ICPC板子和笔记/~$PC板子和笔记.docx",
+    "idealize的ICPC板子和笔记/ICPC板子和笔记.docx",
+    "idealize的ICPC板子和笔记/ICPC板子和笔记.html",
+    "exports/files/~$PC板子和笔记.docx",
+    "exports/files/assets/1.png",
+    "exports/files/assets/2.png",
+    "exports/files/assets/3.png",
+    "exports/files/assets/图片.png",
+    "exports/files/assets",
+    "exports/files/ICPC板子和笔记.docx",
+    "exports/files",
+    "exports",
+    "exports/assets/3.png",
+    "exports/assets/1.png",
+    "exports/assets/2.png",
+    "exports/assets/图片.png",
+    "exports/assets",
+    "idealize的ICPC板子和笔记/img/图片.png",
     "idealize的ICPC板子和笔记/img/3.png",
-    "idealize的ICPC板子和笔记/img/2.png",
-    "idealize的ICPC板子和笔记/img/1.png",
-    "idealize的ICPC板子和笔记/img",
-    "idealize的ICPC板子和笔记",
     "2026六月期末备考/高等数学.md",
-    "2026六月期末备考/考试安排.md",
-    "2026六月期末备考/Pasted image 20260609163458.png",
-    "2026六月期末备考"
+    "2026六月期末备考/考试安排.md"
   ]
 }
