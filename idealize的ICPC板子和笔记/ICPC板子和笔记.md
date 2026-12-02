@@ -578,6 +578,38 @@ struct LinearBasis {
 };
 ```
 ## 容斥原理与欧拉函数
+**定义**
+- 设 $A_1,A_2,\dots,A_n$ 是有限集合，容斥原理用各集合的交来表示并集的大小：
+$$
+\left|\bigcup_{i=1}^{n}A_i\right|=\sum_{i=1}^{n}\left|A_i\right|-\sum_{i<j}\left|A_i\cap A_j\right|+\sum_{i<j<k}\left|A_i\cap A_j\cap A_k\right|-\cdots+(-1)^{n-1}\left|\bigcap_{i=1}^{n}A_i\right|
+$$
+- 直观上就是：单个集合先全部加上，重叠部分多算了一次就减掉，三重重叠又被多减了就加回来，依此类推．
+
+**常用形式**
+- 两集合：$\left|A\cup B\right|=\left|A\right|+\left|B\right|-\left|A\cap B\right|$
+- 三集合：$\left|A\cup B\cup C\right|=\left|A\right|+\left|B\right|+\left|C\right|-\left|A\cap B\right|-\left|A\cap C\right|-\left|B\cap C\right|+\left|A\cap B\cap C\right|$
+- 补集形式（一个都不满足）：$\left|\overline{A_1}\cap\cdots\cap\overline{A_n}\right|=\left|U\right|-\left|\bigcup_{i=1}^{n}A_i\right|$
+
+**枚举实现**
+- 用子集大小的奇偶决定加减：
+$$
+\left|\bigcup_{i=1}^{n}A_i\right|=\sum_{S\neq\varnothing}(-1)^{\left|S\right|+1}\left|\bigcap_{i\in S}A_i\right|
+$$
+- 直接枚举 $mask\in[1,2^n)$，按 $\text{popcount}(mask)$ 的奇偶取正负，复杂度 $O(2^n\cdot n)$，$n\le 20$ 可用
+
+**常见套路**
+- 求“至少满足一个”正着容斥；求“恰好满足”先算至少，再做差分（二项式反演）
+- 数论里多按约数容斥：$[1,n]$ 中与 $m$ 互质的数的个数就是欧拉函数，用 $m$ 的质因子做容斥，见下面代码
+
+**欧拉函数**
+- $\varphi(n)$ 表示 $[1,n]$ 中与 $n$ 互质的数的个数，$\varphi(1)=1$．
+- 设 $n=\prod_{i=1}^{s}p_i^{k_i}$，用容斥把“被某个质因子整除”的数去掉：
+$$
+\varphi(n)=n\prod_{i=1}^{s}\left(1-\frac{1}{p_i}\right)
+$$
+- 展开即 $\varphi(n)=n-\sum\frac{n}{p_i}+\sum\frac{n}{p_ip_j}-\cdots$，正好是“至少被一个质因子整除”的容斥．
+- 其余性质（积性、$\sum_{d\mid n}\varphi(d)=n$、欧拉定理）见前面「欧拉函数」小节，下面两段代码分别用公式法和显式容斥法求 $\varphi$．
+
 ```cpp
 #include <iostream>
 #include <vector>
@@ -1816,6 +1848,21 @@ $$
 # 字符串
 ## 前缀函数
 
+**定义**
+- 对字符串 $s$，前缀函数 $\pi[i]$ 表示子串 $s[0..i]$ 的最长真前缀中、同时又是该子串后缀的那一个的长度，即
+$$
+\pi[i]=\max\{k\mid k\le i,\ s[0..k-1]=s[i-k+1..i]\}
+$$
+- $\pi[0]=0$；$\pi[i]$ 只依赖 $s[0..i]$，与后面无关．
+
+**性质**
+- $\pi[i]$ 同时也是 $s[0..i]$ 所有 border（既是真前缀又是真后缀的子串）中最长的那个的长度
+- 若 $s[0..i]$ 有长度为 $L$ 的 border，则 $L,\pi[L-1],\pi[\pi[L-1]-1],\dots$ 给出全部 border 长度
+- $\pi[i]\le\pi[i-1]+1$，所以求值时从 $\pi[i-1]$ 往回跳即可，均摊 $O(n)$
+
+**求法**
+- 令 $j=\pi[i-1]$，若 $s[i]\ne s[j]$ 就令 $j=\pi[j-1]$ 继续回退，直到相等或 $j=0$；相等则 $j$ 加一，否则 $\pi[i]=0$．
+
 ```cpp
 vector<ll> pref(const string& s) {  
     ll n = s.length();  
@@ -1831,8 +1878,20 @@ vector<ll> pref(const string& s) {
 ```
 
 ## KMP算法
-我们构造一个字符串 𝑠 +# +𝑡![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "s + \# + t")，其中 #![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "\#") 为一个既不出现在 𝑠![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "s") 中也不出现在 𝑡![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "t") 中的分隔符．接下来计算该字符串的前缀函数．现在考虑该前缀函数除去最开始 𝑛 +1![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "n + 1") 个值（即属于字符串 𝑠![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "s") 和分隔符的函数值）后其余函数值的意义．根据定义，𝜋[𝑖]![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "\pi[i]") 为右端点在 𝑖![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "i") 且同时为一个前缀的最长真子串的长度，具体到我们的这种情况下，其值为与 𝑠![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "s") 的前缀相同且右端点位于 𝑖![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "i") 的最长子串的长度．由于分隔符的存在，该长度不可能超过 𝑛![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "n")．而如果等式 𝜋[𝑖] =𝑛![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "\pi[i] = n") 成立，则意味着 𝑠![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "s") 完整出现在该位置（即其右端点位于位置 𝑖![](data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 "i")）．
-如果有环，考虑复制一份主串在后面
+**思路**
+- 把模式串 $t$ 和主串 $s$ 用分隔符 `#` 拼成 $t+\#+s$（`#` 不出现在两者中），对这个串求前缀函数
+- 在属于 $s$ 的位置 $i$，$\pi[i]$ 就是“以 $i$ 结尾、且与 $t$ 的前缀相同的最长长度”；一旦 $\pi[i]=|t|$，就说明 $t$ 在 $i-|t|+1$ 处完整出现
+- 分隔符保证匹配长度不会越过 $t$ 的边界，省掉了“匹配长度超过模式串”的额外判断
+
+**复杂度**
+- 拼接串长度为 $|s|+|t|+1$，前缀函数均摊 $O(n)$，所以匹配 $O(|s|+|t|)$，空间 $O(|s|+|t|)$
+
+**不拼接的写法**
+- 直接拿 $t$ 的 $\pi$ 在 $s$ 上滑：失配时 $j=\pi[j-1]$；匹配时 $j$ 加一；$j=|t|$ 表示命中，之后令 $j=\pi[j-1]$ 继续
+- 这样只用 $O(|t|)$ 空间，是实际写题常用的形式
+
+**延伸**
+- 最小循环节：若 $|s|$ 能被 $|s|-\pi[|s|-1]$ 整除，则该值就是最小循环节长度
 
 # 动态规划
 
